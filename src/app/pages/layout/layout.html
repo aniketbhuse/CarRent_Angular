@@ -1,0 +1,23 @@
+<nav class="navbar">
+  <!-- Left: Logo -->
+  <div class="logo">
+    <span class="logo-text">Car Rent</span>
+  </div>
+
+  <!-- Center: Menu -->
+  <ul class="nav-links">
+    <li><a routerLink="/dashboard">Dashboard</a></li>
+    <li><a routerLink="/about-us">About-Us</a></li>
+    <li><a routerLink="/contact-us">Contact-Us</a></li>
+  </ul>
+
+  <!-- Right: Auth Button -->
+  <div class="auth">
+    <button routerLink="/login" class="auth-btn">Login / Sign Up</button>
+  </div>
+</nav>
+
+<!-- Page Content -->
+<div class="main-content">
+  <router-outlet></router-outlet>
+</div>

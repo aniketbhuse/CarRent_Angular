@@ -1,0 +1,84 @@
+.search-container {
+  width: 90%;
+  margin: 30px auto;
+  background: #f3f1ef;
+  border-radius: 50px;
+  padding: 25px 35px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Vehicle Tabs */
+
+.vehicle-tabs {
+  display: flex;
+  border: 2px solid orange;
+  border-radius: 40px;
+  overflow: hidden;
+}
+
+.tab {
+  padding: 14px 28px;
+  font-size: 17px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #fff3cc;
+}
+
+/* Search Fields */
+
+.search-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-item label {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 5px;
+}
+
+.search-item input,
+.search-item select {
+  border: none;
+  background: transparent;
+  font-size: 17px;
+  font-weight: 600;
+  outline: none;
+}
+
+/* Push search button to right */
+
+.search-btn-wrapper {
+  margin-left: auto;
+}
+
+/* Search Button */
+
+.search-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  background: black;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.search-btn i {
+  font-size: 18px;
+}
+
+.search-btn:hover {
+  background: #333;
+}

@@ -1,3 +1,20 @@
 import { Routes } from '@angular/router';
+import { Layout } from './pages/layout/layout';
+import { Dashboard } from './pages/dashboard/dashboard';
+import { AboutUs } from './pages/about-us/about-us';
+import { Login } from './pages/login/login';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  {
+    path: '',
+    component: Layout,
+    children: [
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: Dashboard },
+      { path: 'about-us', component: AboutUs },
+      { path: 'contact-us', component: AboutUs },
+      { path: 'login', component: Login }
+      
+    ]
+  }
+];
