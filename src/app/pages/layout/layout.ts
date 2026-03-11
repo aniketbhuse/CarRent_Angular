@@ -6,7 +6,7 @@ import { RouterModule, RouterOutlet } from '@angular/router';
   selector: 'app-layout',
   imports: [RouterOutlet, RouterModule, CommonModule],
   templateUrl: './layout.html',
-  styleUrl: './layout.css',
+  styleUrls: ['./layout.css'],
 })
 export class Layout {
  isMenuOpen = false;

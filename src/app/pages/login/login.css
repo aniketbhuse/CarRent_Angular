@@ -4,7 +4,7 @@
   justify-content: flex-end;
   align-items: center;
   padding-right: 80px;
-  background: url('/src/assets/images/login_bg.jpg') no-repeat center center;
+  background: url('/assets/images/login_bg.jpg') no-repeat center center;
   background-size: cover;
 }
 

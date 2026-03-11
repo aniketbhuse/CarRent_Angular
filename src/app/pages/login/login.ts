@@ -9,7 +9,7 @@ import { Router } from '@angular/router';
   selector: 'app-login',
   imports: [FormsModule],
   templateUrl: './login.html',
-  styleUrl: './login.css',
+  styleUrls: ['./login.css'],
 })
 
 export class Login implements OnInit  {
