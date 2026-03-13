@@ -49,3 +49,41 @@
   </div>
 
 </div>
+
+<section class="vehicles-section">
+  <p class="welcome-sub">Find your perfect ride below.</p>
+  <h3>Available Vehicles</h3>
+
+  <div *ngIf="loading()" class="status-message">Loading vehicles...</div>
+  <div *ngIf="error()" class="status-message error">{{ error() }}</div>
+  <div *ngIf="!loading() && !error() && vehicles().length === 0" class="status-message">No vehicles found.</div>
+
+  <div class="vehicle-grid" *ngIf="!loading() && !error() && vehicles().length > 0">
+    <article class="vehicle-card" *ngFor="let vehicle of vehicles()">
+      <div class="card-head">
+        <h3>{{ vehicle.vehicleName }}</h3>
+        <span class="tag">{{ vehicle.category_Name }}</span>
+      </div>
+
+      <p class="model">{{ vehicle.vehicleModel }}</p>
+      <p class="desc">{{ vehicle.description }}</p>
+
+      <div class="stats">
+        <span>Seats: {{ vehicle.seats }}</span>
+        <span>Capacity: {{ vehicle.seating_capacity }}</span>
+      </div>
+
+      <div class="stats">
+        <span>Transmission: {{ vehicle.transmission_Type }}</span>
+        <span>License: {{ vehicle.license_Plate }}</span>
+      </div>
+
+      <div class="stats price-row">
+        <strong>₹{{ vehicle.price_per_day }}</strong>
+        <em [class.available]="vehicle.status === 'available'" [class.unavailable]="vehicle.status !== 'available'">{{ vehicle.status | titlecase }}</em>
+      </div>
+
+      <button class="book-btn" (click)="book(vehicle)">Book</button>
+    </article>
+  </div>
+</section>

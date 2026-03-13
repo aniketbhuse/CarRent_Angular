@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { UserService } from '../../service/user/user';
 import { User } from '../../Model/interface/user.model';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +8,7 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './login.html',
   styleUrls: ['./login.css'],
 })
@@ -28,6 +29,9 @@ user: User = {
   updatedAt: new Date()
 };
 
+isBusy = false;
+error: string | null = null;
+
 constructor(private userService: UserService, private router: Router) {}
 
 ngOnInit(): void {
@@ -43,14 +47,22 @@ ngOnInit(): void {
   }
 
   onSubmit() {
-    debugger;
-    this.userService.createUser(this.user).subscribe(() => {
-      debugger;
-      alert("User Created Successfully");
-      this.loadUsers();
-      this.resetForm();
+    this.error = null;
+    this.isBusy = true;
 
-      this.router.navigate(['/dashboard']);
+    this.userService.createUser(this.user).subscribe({
+      next: () => {
+        this.isBusy = false;
+        alert('User Created Successfully');
+        this.loadUsers();
+        this.resetForm();
+        this.router.navigate(['/dashboard']);
+      },
+      error: (err) => {
+        this.isBusy = false;
+        console.error('User create error', err);
+        alert('Could not create user. Please try again.');
+      },
     });
   }
 
@@ -92,5 +104,8 @@ ngOnInit(): void {
     };
   }
  
+  goToSignup(): void {
+    this.router.navigate(['/signup']);
+  }
 
 }

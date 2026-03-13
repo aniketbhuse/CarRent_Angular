@@ -1,0 +1,127 @@
+.auth-wrapper {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 20%, #1b2e64, #111a3d);
+}
+
+.gradient-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(130deg, rgba(70, 135, 255, 0.35), rgba(210, 72, 96, 0.3), rgba(90, 188, 178, 0.25));
+  animation: drift 18s ease-in-out infinite;
+  filter: blur(30px);
+  z-index: 1;
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -40px) scale(1.05); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.auth-card {
+  position: relative;
+  z-index: 2;
+  width: min(420px, 94vw);
+  padding: 28px 30px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 24px 40px rgba(7, 11, 27, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.auth-card h2 {
+  margin: 0 0 6px;
+  font-size: 1.8rem;
+  color: #1f2b58;
+}
+
+.sub-text {
+  margin-bottom: 20px;
+  color: #54658d;
+  font-size: 0.95rem;
+}
+
+.field-group {
+  margin-bottom: 16px;
+}
+
+.field-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #33435f;
+}
+
+input[type="tel"],
+input[type="password"],
+input[type="text"] {
+  width: 100%;
+  border: 1px solid #c0cadb;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 0.95rem;
+  color: #243151;
+  background: #fdfdff;
+}
+
+.password-wrapper {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.show-btn {
+  border: 1px solid #6f7fb7;
+  border-radius: 10px;
+  background: #fff;
+  color: #2e3f84;
+  padding: 10px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.error, .error-message {
+  color: #b42318;
+  font-size: 0.83rem;
+  margin-top: 6px;
+}
+
+.submit-btn {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  background: #304dd7;
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 12px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.submit-btn:disabled {
+  background: #94a6e4;
+  cursor: not-allowed;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: #243db6;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 560px) {
+  .auth-wrapper {
+    align-items: flex-start;
+    padding-top: 100px;
+  }
+
+  .auth-card {
+    padding: 20px;
+  }
+}

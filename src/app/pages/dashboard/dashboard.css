@@ -79,11 +79,123 @@
   background: #333;
 }
 
+.vehicles-section {
+  width: min(1200px, 92%);
+  margin: 2rem auto 3rem;
+}
+
+.vehicles-section h2 {
+  margin-bottom: 1rem;
+  font-size: 1.9rem;
+  letter-spacing: 0.3px;
+  color: #1a1a1a;
+}
+
+.status-message {
+  margin: 18px 0;
+  color: #444;
+  font-weight: 600;
+}
+
+.status-message.error {
+  color: #b00020;
+}
+
+.vehicle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(250px, 1fr));
+  gap: 1.45rem;
+}
+
+.vehicle-card {
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid #eaeaea;
+  box-shadow: 0 12px 24px rgba(37, 37, 37, 0.08);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.card-head h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.tag {
+  font-size: 0.8rem;
+  color: #fff;
+  background: #2367d9;
+  border-radius: 999px;
+  padding: 3px 10px;
+  text-transform: uppercase;
+}
+
+.model, .desc {
+  margin: 0;
+  color: #4a4b4f;
+}
+
+.model {
+  font-weight: 600;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: #575f72;
+}
+
+.price-row {
+  margin-top: 0.35rem;
+  align-items: center;
+}
+
+.available {
+  color: #007e33;
+}
+
+.unavailable {
+  color: #c62828;
+}
+
+.book-btn {
+  margin-top: 0.9rem;
+  border: none;
+  border-radius: 10px;
+  background: #2233ff;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.book-btn:hover {
+  background-color: #1a2ec0;
+  transform: translateY(-2px);
+}
+
 @media (max-width: 950px) {
   .search-container { display: flex; flex-wrap: wrap; gap: 20px; }
   .search-item, .vehicle-tabs, .search-btn-wrapper { flex: 1 1 100%; }
+  .vehicle-grid { grid-template-columns: repeat(2, minmax(220px, 1fr)); }
 }
 
+@media (max-width: 670px) {
+  .vehicle-grid { grid-template-columns: 1fr; }
+  .search-container { padding: 16px; }
+}
 @media (max-width: 640px) {
   .search-container { padding: 16px; }
 }

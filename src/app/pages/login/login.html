@@ -67,9 +67,15 @@
         </div>
       </div>
 
-      <button type="submit" class="submit-btn">
-        Save User
+      <button type="submit" class="submit-btn" [disabled]="isBusy">
+        {{ isBusy ? 'Please wait...' : 'Save User' }}
       </button>
+
+      <button type="button" class="secondary-btn" (click)="goToSignup()">
+        Login
+      </button>
+
+      <div class="error-message" *ngIf="error">{{ error }}</div>
 
     </form>
 

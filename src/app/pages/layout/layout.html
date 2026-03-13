@@ -13,7 +13,9 @@
 
   <!-- Right: Auth Button -->
   <div class="auth">
-    <button routerLink="/login" class="auth-btn">Login / Sign Up</button>
+    <span *ngIf="userName" class="welcome-text">Welcome, {{ userName }}</span>
+    <button *ngIf="userName" class="auth-btn" (click)="logout()">Logout</button>
+    <button *ngIf="!userName" routerLink="/login" class="auth-btn">Sign Up</button>
   </div>
 </nav>
 

@@ -1,0 +1,43 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h2>Sign In</h2>
+    <p class="sub-text">Enter your phone number and password</p>
+
+    <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)">
+      <div class="field-group">
+        <label for="phone">Phone Number</label>
+        <input
+          id="phone"
+          name="phone_Number"
+          type="tel"
+          placeholder="9529944345"
+          [(ngModel)]="credentials.phone_Number"
+        />
+      </div>
+
+      <div class="field-group">
+        <label for="password">Password</label>
+        <div class="password-wrapper">
+          <input
+            id="password"
+            name="password"
+            [type]="showPassword ? 'text' : 'password'"
+            placeholder="Admin@1234"
+            [(ngModel)]="credentials.password"
+          />
+          <button type="button" class="show-btn" (click)="togglePassword()">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="isBusy || !loginForm.valid">
+        {{ isBusy ? 'Validating...' : 'Login' }}
+      </button>
+
+      <div class="error-message" *ngIf="error">{{ error }}</div>
+    </form>
+  </div>
+
+  <div class="gradient-bg"></div>
+</div>

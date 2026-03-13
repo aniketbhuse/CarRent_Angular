@@ -3,6 +3,7 @@ import { Layout } from './pages/layout/layout';
 import { Dashboard } from './pages/dashboard/dashboard';
 import { AboutUs } from './pages/about-us/about-us';
 import { Login } from './pages/login/login';
+import { Signup } from './pages/signup/signup';
 
 export const routes: Routes = [
   {
@@ -13,7 +14,8 @@ export const routes: Routes = [
       { path: 'dashboard', component: Dashboard },
       { path: 'about-us', component: AboutUs },
       { path: 'contact-us', component: AboutUs },
-      { path: 'login', component: Login }
+      { path: 'login', component: Login },
+      { path: 'signup', component: Signup }
       
     ]
   }

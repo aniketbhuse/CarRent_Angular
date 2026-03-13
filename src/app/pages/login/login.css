@@ -86,3 +86,21 @@ input:focus, select:focus {
 .submit-btn:hover {
   background: #372f6a;
 }
+
+.secondary-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 30px;
+  border: 1px solid #4b3f8f;
+  background: #ffffff;
+  color: #4b3f8f;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: 0.3s;
+}
+
+.secondary-btn:hover {
+  background: #f4f0ff;
+}
